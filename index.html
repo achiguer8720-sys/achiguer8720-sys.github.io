@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV — Ayoub Chiguer</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <!-- jQuery -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <!-- React + ReactDOM -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <!-- Babel for JSX -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
+
+  <style>
+    /* ─── Reset & Variables ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #f7f4ef;
+      --bg2:       #eeeae2;
+      --ink:       #1c1a17;
+      --ink-soft:  #6b6760;
+      --accent:    #c4522a;
+      --accent2:   #2a5c4e;
+      --white:     #fdfcf8;
+      --border:    #d9d4c8;
+      --ff-head:   'Playfair Display', Georgia, serif;
+      --ff-body:   'DM Sans', sans-serif;
+      --radius:    12px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--ff-body);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    /* ─── Nav ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: rgba(247,244,239,0.88);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 0.25rem;
+      list-style: none;
+      max-width: 900px;
+      margin: 0 auto;
+      height: 58px;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--ink-soft);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+
+    nav a:hover, nav a.active {
+      color: var(--accent);
+      background: rgba(196,82,42,0.08);
+    }
+
+    /* ─── Main Layout ─── */
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    section {
+      padding: 80px 0 60px;
+    }
+
+    section:first-child { padding-top: 120px; }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-family: var(--ff-head);
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 48px;
+      height: 3px;
+      background: var(--accent);
+      margin-top: 0.75rem;
+      border-radius: 2px;
+    }
+
+    /* ─── Header / Hero ─── */
+    #header {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 80px;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 4rem;
+      align-items: center;
+      width: 100%;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--accent2);
+      color: #b8e0d6;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-name {
+      font-family: var(--ff-head);
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--ink);
+      margin-bottom: 1rem;
+    }
+
+    .hero-name em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-tagline {
+      font-size: 1.1rem;
+      color: var(--ink-soft);
+      max-width: 480px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-links {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #a83e1d; transform: translateY(-1px); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--ink); background: var(--bg2); }
+
+    /* Photo */
+    .hero-photo-wrap {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .hero-photo {
+      width: 240px;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 16px;
+      display: block;
+      background: var(--bg2);
+    }
+
+    .hero-photo-placeholder {
+      width: 240px;
+      height: 300px;
+      border-radius: 16px;
+      background: var(--bg2);
+      border: 2px dashed var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      color: var(--ink-soft);
+      font-size: 13px;
+    }
+
+    .hero-photo-placeholder i { font-size: 2rem; }
+
+    .hero-photo-deco {
+      position: absolute;
+      bottom: -16px;
+      right: -16px;
+      width: 100%;
+      height: 100%;
+      border: 2.5px solid var(--accent);
+      border-radius: 16px;
+      z-index: -1;
+    }
+
+    /* ─── À propos ─── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .about-text p { color: var(--ink-soft); margin-bottom: 1rem; }
+
+    .about-facts {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .fact-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .fact-icon {
+      width: 38px;
+      height: 38px;
+      background: rgba(196,82,42,0.1);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      flex-shrink: 0;
+      font-size: 16px;
+    }
+
+    .fact-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-soft); }
+    .fact-val { font-weight: 500; font-size: 15px; }
+
+    /* ─── Compétences ─── */
+    #competences { background: var(--white); border-radius: 24px; padding: 60px; margin: 0 -2rem; }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .skill-item { margin-bottom: 0.25rem; }
+
+    .skill-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .skill-name { font-weight: 500; }
+    .skill-pct { color: var(--ink-soft); }
+
+    .skill-bar-bg {
+      height: 7px;
+      background: var(--bg2);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .skill-bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 99px;
+      width: 0%;
+      transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .skill-bar-fill.green { background: var(--accent2); }
+
+    .skills-tags {
+      margin-top: 2.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      padding: 6px 16px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 500;
+      background: var(--bg2);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      transition: all 0.2s;
+      cursor: default;
+    }
+
+    .tag:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* ─── Formation ─── */
+    .accordion-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 0.75rem;
+      overflow: hidden;
+    }
+
+    .accordion-header {
+      padding: 1.25rem 1.5rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+      transition: background 0.2s;
+    }
+
+    .accordion-header:hover { background: var(--bg2); }
+
+    .accordion-header.open { background: var(--bg2); }
+
+    .accordion-year {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      margin-bottom: 3px;
+    }
+
+    .accordion-title { font-weight: 600; font-size: 15px; }
+    .accordion-school { font-size: 13px; color: var(--ink-soft); }
+
+    .accordion-arrow {
+      color: var(--ink-soft);
+      transition: transform 0.3s;
+    }
+
+    .accordion-header.open .accordion-arrow { transform: rotate(180deg); }
+
+    .accordion-body {
+      display: none;
+      padding: 0 1.5rem 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--ink-soft);
+      line-height: 1.8;
+    }
+
+    /* ─── Projets (React mount point) ─── */
+    #projets-root {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    /* ─── Contact (React mount point) ─── */
+    #contact-root {}
+
+    /* ─── Footer ─── */
+    footer {
+      text-align: center;
+      padding: 3rem 2rem;
+      color: var(--ink-soft);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+      margin-top: 4rem;
+    }
+
+    /* ─── Divider ─── */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 0;
+    }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 680px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-photo-wrap { order: -1; }
+      .hero-photo, .hero-photo-placeholder { width: 120px; height: 140px; }
+      .about-grid, .skills-grid, #projets-root { grid-template-columns: 1fr; }
+      #competences { padding: 40px 1.5rem; margin: 0 -1rem; }
+      main { padding: 0 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <ul>
+      <li><a href="#header">Accueil</a></li>
+      <li><a href="#apropos">À propos</a></li>
+      <li><a href="#competences">Compétences</a></li>
+      <li><a href="#formation">Formation</a></li>
+      <li><a href="#projets">Projets</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <!-- ── SECTION 1 : HEADER / HERO ── -->
+    <section id="header">
+      <div class="hero-inner">
+        <div>
+          <span class="hero-tag">Disponible · Maroc</span>
+          <h1 class="hero-name">
+            AYOUB<br/>
+            <em>CHIGUER</em>
+          </h1>
+          <p class="hero-tagline">
+            Étudiant en Licence Informatique · Passionné par le développement web
+            et la résolution de problèmes complexes.
+          </p>
+          <div class="hero-links">
+            <a href="mailto:ayoubchiguer103@gmail.com" class="btn btn-primary">
+              <i class="fa-regular fa-envelope"></i> Me contacter
+            </a>
+            <a href="https://github.com/achiguer8720-sys" target="_blank" class="btn btn-outline">
+              <i class="fa-brands fa-github"></i> GitHub
+            </a>
+            <a href="https://linkedin.com/in/chiguer-ayoub-445a5429b/" target="_blank" class="btn btn-outline">
+              <i class="fa-brands fa-linkedin"></i> LinkedIn
+            </a>
+          </div>
+        </div>
+
+        <!-- Remplace par ta vraie photo : <img class="hero-photo" src="photo.jpg" alt="Photo de profil"> -->
+       <div class="hero-photo-wrap">
+  <img class="hero-photo" src="photo.jpg.jpeg" alt="Ayoub Chiguer">
+
+          <div class="hero-photo-deco"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ── SECTION 2 : À PROPOS ── -->
+    <section id="apropos">
+      <p class="section-label">Qui suis-je</p>
+      <h2 class="section-title">À propos</h2>
+
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            Je m'appelle <strong>Ayoub Chiguer</strong>, étudiant en deuxième année de Licence
+            en Informatique à la Faculté des Sciences et Sciences Smlaliya Marrakech , FSSM.
+          </p>
+          <p>
+            Mon parcours m'a amené à explorer diverses facettes du développement informatique,
+            du développement web aux algorithmes, en passant par les bases de données.
+          </p>
+          <p>
+            Je suis curieux, rigoureux et toujours en quête de nouvelles connaissances.
+            En dehors du code, j'aime [tes centres d'intérêt : la photographie, la lecture, le sport…].
+          </p>
+          <p>
+            Mon objectif professionnel est de devenir développeur full-stack, contribuer à des
+            projets open-source, et peut-être lancer ma propre startup un jour.
+          </p>
+        </div>
+
+        <div class="about-facts">
+          <div class="fact-item">
+            <div class="fact-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div>
+              <p class="fact-label">Formation</p>
+              <p class="fact-val">Licence Informatique L2</p>
+            </div>
+          </div>
+          <div class="fact-item">
+            <div class="fact-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div>
+              <p class="fact-label">Localisation</p>
+              <p class="fact-val">kalaaDesSraghna, Maroc</p>
+            </div>
+          </div>
+          <div class="fact-item">
+            <div class="fact-icon"><i class="fa-solid fa-language"></i></div>
+            <div>
+              <p class="fact-label">Langues</p>
+              <p class="fact-val">Arabe · Français · Anglais</p>
+            </div>
+          </div>
+          <div class="fact-item">
+            <div class="fact-icon"><i class="fa-solid fa-heart"></i></div>
+            <div>
+              <p class="fact-label">Centres d'intérêt</p>
+              <p class="fact-val">Tech · Football · anime</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ── SECTION 3 : COMPÉTENCES ── -->
+    <section id="competences">
+      <p class="section-label">Ce que je sais faire</p>
+      <h2 class="section-title">Compétences</h2>
+
+      <div class="skills-grid" id="skills-bars">
+        <!-- Compétences techniques -->
+        <div>
+          <h3 style="font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);margin-bottom:1.25rem;">Techniques</h3>
+          <div class="skill-item">
+            <div class="skill-header"><span class="skill-name">HTML / CSS</span><span class="skill-pct">85%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="85"></div></div>
+          </div>
+          <br/>
+          <div class="skill-item">
+            <div class="skill-header"><span class="skill-name">JavaScript / jQuery</span><span class="skill-pct">70%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="70"></div></div>
+          </div>
+          <br/>
+          <div class="skill-item">
+            <div class="skill-header"><span class="skill-name">React JS</span><span class="skill-pct">60%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="60"></div></div>
+          </div>
+          <br/>
+          <div class="skill-item">
+            <div class="skill-header"><span class="skill-name">Python</span><span class="skill-pct">75%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar-fill green" data-width="75"></div></div>
+          </div>
+          <br/>
+          <div class="skill-item">
+            <div class="skill-header"><span class="skill-name">SQL / MySQL</span><span class="skill-pct">65%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar-fill green" data-width="65"></div></div>
+          </div>
+        </div>
+
+        <!-- Compétences personnelles -->
+        <div>
+          <h3 style="font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);margin-bottom:1.25rem;">Personnelles</h3>
+          <div class="skill-item">
+            <div class="skill-header"><span class="skill-name">Travail en équipe</span><span class="skill-pct">90%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar-fill green" data-width="90"></div></div>
+          </div>
+          <br/>
+          <div class="skill-item">
+            <div class="skill-header"><span class="skill-name">Résolution de problèmes</span><span class="skill-pct">80%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="80"></div></div>
+          </div>
+          <br/>
+          <div class="skill-item">
+            <div class="skill-header"><span class="skill-name">Adaptabilité</span><span class="skill-pct">85%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar-fill green" data-width="85"></div></div>
+          </div>
+          <br/>
+          <div class="skill-item">
+            <div class="skill-header"><span class="skill-name">Autonomie</span><span class="skill-pct">78%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="78"></div></div>
+          </div>
+          <br/>
+          <div class="skill-item">
+            <div class="skill-header"><span class="skill-name">Communication</span><span class="skill-pct">72%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar-fill green" data-width="72"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tags outils -->
+      <div class="skills-tags">
+        <span class="tag">Git & GitHub</span>
+        <span class="tag">VS Code</span>
+        <span class="tag">Linux</span>
+        <span class="tag">Node.js</span>
+        <span class="tag">Figma</span>
+        <span class="tag">Postman</span>
+        <span class="tag">Bootstrap</span>
+        <span class="tag">PHP</span>
+        <span class="tag">Java</span>
+        <span class="tag">LaTeX</span>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ── SECTION 4 : FORMATION ── -->
+    <section id="formation">
+      <p class="section-label">Mon parcours</p>
+      <h2 class="section-title">Formation</h2>
+
+      <div id="accordion">
+
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <div>
+              <p class="accordion-year">2024 – En cours</p>
+              <p class="accordion-title">Licence Informatique — S3-S4</p>
+              <p class="accordion-school">FSSMUCA · Université Cadi Ayyad, Marrakech</p>
+            </div>
+            <i class="fa-solid fa-chevron-down accordion-arrow"></i>
+          </div>
+          <div class="accordion-body">
+            Formation en programmation web, algorithmes, structures de données, bases de données
+            relationnelles et réseaux informatiques. Projets pratiques en groupe et individuels
+            tout au long de l'année.
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <div>
+              <p class="accordion-year">2022 – 2024</p>
+              <p class="accordion-title">Licence Informatique — S1-S2</p>
+              <p class="accordion-school">FSSMUCA · Université Cadi Ayyad, Marrakech</p>
+            </div>
+            <i class="fa-solid fa-chevron-down accordion-arrow"></i>
+          </div>
+          <div class="accordion-body">
+            Introduction aux fondamentaux de l'informatique : logique, algorithmique,
+            programmation en C et en Java, mathématiques discrètes et systèmes d'exploitation.
+            Mention Bien.
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <div>
+              <p class="accordion-year">2022 – 2023</p>
+              <p class="accordion-title">Baccalauréat Sciences Mathématiques A</p>
+              <p class="accordion-school">Lycée tassout, kalaa des sraghna</p>
+            </div>
+            <i class="fa-solid fa-chevron-down accordion-arrow"></i>
+          </div>
+          <div class="accordion-body">
+            Baccalauréat option Sciences Mathématiques, spécialité physique-chimie.
+            Obtenu avec mention Bien. Déjà passionné par l'informatique depuis le lycée.
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ── SECTION 5 : PROJETS (React) ── -->
+    <section id="projets">
+      <p class="section-label">Ce que j'ai construit</p>
+      <h2 class="section-title">Projets</h2>
+      <div id="projets-root">
+        <!-- Rempli par React -->
+        <p style="color:var(--ink-soft)">Chargement des projets…</p>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ── SECTION 6 : CONTACT (React) ── -->
+    <section id="contact">
+      <p class="section-label">Travaillons ensemble</p>
+      <h2 class="section-title">Contact</h2>
+      <div id="contact-root">
+        <!-- Rempli par React -->
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Fait par <strong>AyoubChiguer</strong> 2026</p>
+    <p style="margin-top:0.25rem">
+      <a href="mailto:tonemail@gmail.com" style="color:var(--accent);text-decoration:none;">ayoubchiguer103@gmail.com</a>
+    </p>
+  </footer>
+
+  <!-- ── JQUERY LOGIC ── -->
+  <script>
+    $(document).ready(function () {
+
+      /* ── Nav active link on scroll ── */
+      $(window).on('scroll', function () {
+        const scrollY = $(this).scrollTop() + 80;
+        $('section').each(function () {
+          const top = $(this).offset().top;
+          const bottom = top + $(this).outerHeight();
+          const id = $(this).attr('id');
+          if (scrollY >= top && scrollY < bottom) {
+            $('nav a').removeClass('active');
+            $('nav a[href="#' + id + '"]').addClass('active');
+          }
+        });
+
+        /* ── Animate skill bars on scroll ── */
+        animateSkills();
+      });
+
+      /* ── Skill bars animation ── */
+      let skillsAnimated = false;
+
+      function animateSkills() {
+        if (skillsAnimated) return;
+        const skillSection = $('#competences');
+        if (skillSection.length === 0) return;
+        const sectionTop = skillSection.offset().top;
+        const windowBottom = $(window).scrollTop() + $(window).height();
+        if (windowBottom > sectionTop + 100) {
+          skillsAnimated = true;
+          $('.skill-bar-fill').each(function () {
+            const target = $(this).data('width');
+            $(this).animate({ width: target + '%' }, 1200);
+          });
+        }
+      }
+
+      // Déclenche aussi au survol de la section
+      $('#competences').on('mouseenter', function () {
+        animateSkills();
+      });
+
+      /* ── Accordion Formation ── */
+      $('.accordion-header').on('click', function () {
+        const $header = $(this);
+        const $body = $header.next('.accordion-body');
+        const isOpen = $header.hasClass('open');
+
+        // Ferme tous
+        $('.accordion-header').removeClass('open');
+        $('.accordion-body').slideUp(280);
+
+        // Ouvre celui cliqué si pas déjà ouvert
+        if (!isOpen) {
+          $header.addClass('open');
+          $body.slideDown(280);
+        }
+      });
+
+      /* ── Hover effect sur les tags ── */
+      // Déjà géré en CSS via :hover
+
+      /* ── Smooth appear on load ── */
+      $('body').css('opacity', 0).animate({ opacity: 1 }, 600);
+
+    });
+  </script>
+
+  <!-- ── REACT COMPOSANTS ── -->
+  <script type="text/babel">
+    const { useState } = React;
+
+    /* ── Données projets (remplace par tes vrais projets) ── */
+    const projetsData = [
+      {
+        id: 1,
+        titre: "To-Do App",
+        description: "Application de gestion de tâches avec filtres (All / Active / Completed), mode sombre et interface épurée.",
+        techs: ["HTML", "CSS", "JavaScript"],
+        lien: "https://github.com/achiguer8720-sys/To-Do-App",
+        demo: "https://achiguer8720-sys.github.io/To-Do-App",
+        icone: "✅"
+      },
+      {
+        id: 2,
+        titre: "MiniShop",
+        description: "Boutique en ligne avec recherche, filtres par catégorie et prix, système de notation et panier d'achat.",
+        techs: ["HTML", "CSS", "JavaScript"],
+        lien: "https://github.com/achiguer8720-sys/minishop",
+        demo: "https://achiguer8720-sys.github.io/minishop",
+        icone: "🛒"
+      },
+      {
+        id: 3,
+        titre: "TaskFlow",
+        description: "Tableau Kanban complet avec gestion des tâches par statut (En attente / En cours / Terminé), priorités et dates.",
+        techs: ["HTML", "CSS", "JavaScript"],
+        lien: "https://github.com/achiguer8720-sys/Taskflow",
+        demo: "https://achiguer8720-sys.github.io/Taskflow",
+        icone: "📋"
+      },
+      {
+        id: 4,
+        titre: "ChatBox",
+        description: "Interface de messagerie instantanée avec liste de contacts, groupes, émojis et affichage des conversations.",
+        techs: ["HTML", "CSS", "JavaScript"],
+        lien: "https://github.com/achiguer8720-sys/ChatBox",
+        demo: "https://achiguer8720-sys.github.io/ChatBox",
+        icone: "💬"
+      }
+    ];
+
+    /* ── Composant ProjectCard ── */
+    function ProjectCard({ projet }) {
+      const [hovered, setHovered] = useState(false);
+
+      const cardStyle = {
+        background: hovered ? '#fdfcf8' : '#fff',
+        border: `1.5px solid ${hovered ? '#c4522a' : '#d9d4c8'}`,
+        borderRadius: '14px',
+        padding: '1.5rem',
+        transition: 'all 0.25s ease',
+        transform: hovered ? 'translateY(-4px)' : 'none',
+        boxShadow: hovered ? '0 12px 32px rgba(196,82,42,0.1)' : 'none',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '0.75rem'
+      };
+
+      return (
+        <div
+          style={cardStyle}
+          onMouseEnter={() => setHovered(true)}
+          onMouseLeave={() => setHovered(false)}
+        >
+          <div style={{ fontSize: '2rem' }}>{projet.icone}</div>
+          <h3 style={{
+            fontFamily: "'Playfair Display', serif",
+            fontSize: '1.1rem',
+            fontWeight: 700,
+            color: '#1c1a17'
+          }}>
+            {projet.titre}
+          </h3>
+          <p style={{ fontSize: '14px', color: '#6b6760', lineHeight: 1.7, flex: 1 }}>
+            {projet.description}
+          </p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginTop: '0.25rem' }}>
+            {projet.techs.map(tech => (
+              <span key={tech} style={{
+                padding: '3px 12px',
+                background: '#f7f4ef',
+                border: '1px solid #d9d4c8',
+                borderRadius: '99px',
+                fontSize: '12px',
+                fontWeight: 500,
+                color: '#1c1a17'
+              }}>
+                {tech}
+              </span>
+            ))}
+          </div>
+          <div style={{ display: 'flex', gap: '0.75rem', marginTop: '0.5rem' }}>
+            {projet.lien && projet.lien !== '#' && (
+              <a href={projet.lien} target="_blank" rel="noreferrer" style={{
+                display: 'inline-flex', alignItems: 'center', gap: '5px',
+                fontSize: '13px', fontWeight: 500, color: '#1c1a17',
+                textDecoration: 'none', opacity: 0.7
+              }}>
+                <i className="fa-brands fa-github"></i> Code
+              </a>
+            )}
+            {projet.demo && (
+              <a href={projet.demo} target="_blank" rel="noreferrer" style={{
+                display: 'inline-flex', alignItems: 'center', gap: '5px',
+                fontSize: '13px', fontWeight: 500, color: '#c4522a',
+                textDecoration: 'none'
+              }}>
+                <i className="fa-solid fa-arrow-up-right-from-square"></i> Demo
+              </a>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    /* ── Composant Projets ── */
+    function ProjetsSection() {
+      return (
+        <>
+          {projetsData.map(p => <ProjectCard key={p.id} projet={p} />)}
+        </>
+      );
+    }
+
+    /* ── Composant ContactForm ── */
+    function ContactForm() {
+      const [form, setForm] = useState({ nom: '', email: '', message: '' });
+      const [errors, setErrors] = useState({});
+      const [submitted, setSubmitted] = useState(false);
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      const validate = () => {
+        const e = {};
+        if (!form.nom.trim()) e.nom = 'Le nom est requis.';
+        if (!form.email.trim()) e.email = "L'email est requis.";
+        else if (!emailRegex.test(form.email)) e.email = "Format d'email invalide.";
+        if (!form.message.trim()) e.message = 'Le message est requis.';
+        else if (form.message.trim().length < 10) e.message = 'Message trop court (min 10 caractères).';
+        return e;
+      };
+
+      const handleChange = (e) => {
+        setForm({ ...form, [e.target.name]: e.target.value });
+        if (errors[e.target.name]) setErrors({ ...errors, [e.target.name]: null });
+      };
+
+      const handleSubmit = () => {
+        const e = validate();
+        if (Object.keys(e).length > 0) { setErrors(e); return; }
+        setSubmitted(true);
+      };
+
+      const inputStyle = (field) => ({
+        width: '100%',
+        padding: '12px 16px',
+        border: `1.5px solid ${errors[field] ? '#c4522a' : '#d9d4c8'}`,
+        borderRadius: '10px',
+        fontSize: '15px',
+        fontFamily: "'DM Sans', sans-serif",
+        background: '#fff',
+        color: '#1c1a17',
+        outline: 'none',
+        transition: 'border-color 0.2s',
+        marginBottom: errors[field] ? '4px' : '1rem'
+      });
+
+      const errStyle = {
+        fontSize: '12px',
+        color: '#c4522a',
+        marginBottom: '1rem',
+        display: 'block'
+      };
+
+      if (submitted) {
+        return (
+          <div style={{
+            background: '#fff',
+            border: '1.5px solid #2a5c4e',
+            borderRadius: '14px',
+            padding: '3rem',
+            textAlign: 'center'
+          }}>
+            <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>✅</div>
+            <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: '1.4rem', marginBottom: '0.5rem' }}>
+              Message envoyé !
+            </h3>
+            <p style={{ color: '#6b6760' }}>
+              Merci {form.nom.split(' ')[0]}, je vous répondrai dès que possible.
+            </p>
+          </div>
+        );
+      }
+
+      return (
+        <div style={{
+          background: '#fff',
+          border: '1px solid #d9d4c8',
+          borderRadius: '16px',
+          padding: '2.5rem',
+          maxWidth: '580px'
+        }}>
+          <div style={{ marginBottom: 0 }}>
+            <label style={{ fontSize: '13px', fontWeight: 500, display: 'block', marginBottom: '6px' }}>Nom complet</label>
+            <input
+              type="text"
+              name="nom"
+              value={form.nom}
+              onChange={handleChange}
+              placeholder="Fatima Zahra…"
+              style={inputStyle('nom')}
+            />
+            {errors.nom && <span style={errStyle}>{errors.nom}</span>}
+
+            <label style={{ fontSize: '13px', fontWeight: 500, display: 'block', marginBottom: '6px' }}>Adresse email</label>
+            <input
+              type="email"
+              name="email"
+              value={form.email}
+              onChange={handleChange}
+              placeholder="email@example.com"
+              style={inputStyle('email')}
+            />
+            {errors.email && <span style={errStyle}>{errors.email}</span>}
+
+            <label style={{ fontSize: '13px', fontWeight: 500, display: 'block', marginBottom: '6px' }}>Message</label>
+            <textarea
+              name="message"
+              value={form.message}
+              onChange={handleChange}
+              placeholder="Bonjour, je souhaiterais…"
+              rows={5}
+              style={{ ...inputStyle('message'), resize: 'vertical' }}
+            />
+            {errors.message && <span style={errStyle}>{errors.message}</span>}
+
+            <button
+              onClick={handleSubmit}
+              style={{
+                background: '#c4522a',
+                color: '#fff',
+                border: 'none',
+                borderRadius: '10px',
+                padding: '12px 32px',
+                fontSize: '15px',
+                fontWeight: 600,
+                cursor: 'pointer',
+                fontFamily: "'DM Sans', sans-serif",
+                transition: 'background 0.2s',
+                marginTop: '0.5rem'
+              }}
+              onMouseEnter={e => e.target.style.background = '#a83e1d'}
+              onMouseLeave={e => e.target.style.background = '#c4522a'}
+            >
+              Envoyer le message
+            </button>
+          </div>
+        </div>
+      );
+    }
+
+    /* ── Render ── */
+    const projetsRoot = ReactDOM.createRoot(document.getElementById('projets-root'));
+    projetsRoot.render(<ProjetsSection />);
+
+    const contactRoot = ReactDOM.createRoot(document.getElementById('contact-root'));
+    contactRoot.render(<ContactForm />);
+  </script>
+
+</body>
+</html>
